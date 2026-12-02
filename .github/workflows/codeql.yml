@@ -1,0 +1,29 @@
+name: "Análisis Estático de Seguridad (CodeQL)"
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  analyze:
+    name: Analizar Python con CodeQL
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Inicializar CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: 'python'
+          queries: security-extended
+
+      - name: Ejecutar análisis de CodeQL
+        uses: github/codeql-action/analyze@v3
